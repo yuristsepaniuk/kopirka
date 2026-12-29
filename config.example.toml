@@ -1,0 +1,35 @@
+# Copy to ~/.config/kopirka/config.toml, or let `kopirka init` write it for you.
+#
+# Serial numbers are a property of the drives themselves, so the same config file
+# works on every machine. Run `kopirka init --list` to see the serials of the USB
+# drives currently plugged in.
+
+[writable]
+serial = "FILL-ME-IN"
+
+[readable]
+serial = "FILL-ME-IN"
+
+[sync]
+# Read every copied file back from the drive and compare sha256 before trusting it.
+# Doubles the read volume for newly copied files only. Keep it on.
+verify_after_write = true
+
+# Deletions above either threshold are deferred until `kopirka confirm`.
+max_delete_ratio = 0.05
+max_delete_files = 1000
+
+# Never mirrored. The first three entries are kopirka's own markers: mirroring them
+# would overwrite the replica's watermark with the working drive's.
+excludes = [
+    ".kopirka/",
+    "_REPLICA_DO_NOT_WRITE.txt",
+    "_WORKING_DRIVE.txt",
+    "System Volume Information/",
+    ".Trash-*/",
+    ".fseventsd/",
+    ".Spotlight-V100/",
+    ".TemporaryItems/",
+    "lost+found/",
+    "*.kopirka-tmp",
+]
