@@ -64,7 +64,7 @@ installing - the package only has to be importable. Pick whichever suits you.
 **A launcher script**, if you would rather not install anything at all:
 
 ```bash
-git clone <repo> ~/kopirka
+git clone https://github.com/yuristsepaniuk/kopirka.git ~/kopirka
 install -Dm755 /dev/stdin ~/.local/bin/kopirka <<'EOF'
 #!/bin/sh
 export PYTHONPATH="$HOME/kopirka/src${PYTHONPATH:+:$PYTHONPATH}"
@@ -76,7 +76,8 @@ EOF
 
 ```bash
 sudo apt install pipx
-git clone <repo> && pipx install ./kopirka
+git clone https://github.com/yuristsepaniuk/kopirka.git
+sudo apt install pipx && pipx install ./kopirka
 ```
 
 **A virtual environment**, if you prefer to manage it yourself:
@@ -85,6 +86,8 @@ git clone <repo> && pipx install ./kopirka
 sudo apt install python3-venv
 python3 -m venv ~/.venv/kopirka && ~/.venv/kopirka/bin/pip install ./kopirka
 ```
+
+The repository lives at <https://github.com/yuristsepaniuk/kopirka>.
 
 Note that `pip install --user .` fails on current Debian and Ubuntu with
 `externally-managed-environment`: PEP 668 reserves the system Python for
@@ -168,10 +171,10 @@ Serial numbers identify the drives themselves, so the config is portable; the
 catalog is not, and starts empty.
 
 ```bash
-git clone <repo> && cd kopirka && pip install --user .
+git clone https://github.com/yuristsepaniuk/kopirka.git ~/kopirka      # then install, see above
 kopirka init          # or copy ~/.config/kopirka/config.toml across
 kopirka status        # reads the generation straight off the drives
-kopirka sync
+kopirka sync          # builds the catalog: hours on a full drive, and copies nothing
 ```
 
 A replica file that matches the working drive by path and content is recognised
